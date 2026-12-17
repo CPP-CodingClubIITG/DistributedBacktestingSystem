@@ -1,12 +1,26 @@
 # Distributed Backtesting System
 
-A C++20 research platform for replaying historical markets, simulating multi-asset
-portfolios and scheduling competing experiments across a fixed pool of machines.
+This branch holds the design and teaching materials. For CMake presets and CI,
+switch to `main` with `git switch main`. Keep documentation changes on `project-docs`.
 
-**Status** · Design and build infrastructure only. The workloads below are acceptance
-targets. This checkout contains no engine, service, executable or measured results.
+## System design
 
-[System requirements](docs/PROBLEM_STATEMENT.md) · [Roadmap](docs/MILESTONES.md) · [Benchmark protocol](docs/BENCHMARKS.md) · [Contributing](CONTRIBUTING.md)
+Start with the [system requirements](docs/PROBLEM_STATEMENT.md) and the
+[twelve-step roadmap](docs/MILESTONES.md). The [benchmark protocol](docs/BENCHMARKS.md)
+defines the workloads and acceptance criteria. The [disputed fill scenario](docs/EXECUTION_VALIDATION.md)
+shows how to investigate a difference between simulations.
+
+The [contribution guide](CONTRIBUTING.md) and [coding agent instructions](AGENTS.md)
+apply when working on the implementation on `main`.
+
+## Course materials
+
+The course uses its own eight milestones and a smaller workload. Use the system
+design above for release targets.
+
+- [Problem statement](course/docs/PROBLEM_STATEMENT.md) · [PDF](course/output/pdf/market-data-storage-problem-statement.pdf)
+- [Project guide](course/docs/PROJECT_GUIDE.md) · [Learning path](course/docs/LEARNING_PATH.md)
+- [Course milestones](course/docs/MILESTONES.md) · [PDF](course/output/pdf/backtesting-milestones.pdf)
 
 ## The research workflow
 
@@ -37,44 +51,3 @@ evaluation period, a host failure and a correction to previously used history.
 A four-core workload provides a smaller comparison before distributed testing.
 The [release criteria](docs/BENCHMARKS.md#release-criteria) specify the resource limits,
 failure conditions and measurements required to substantiate a performance claim.
-
-## Configure a checkout
-
-Use CMake 3.25 or newer, Make and a C++20 compiler. No package downloads are needed.
-
-```sh
-export CXX=g++        # GNU/Linux
-# On macOS with Homebrew GCC 16, use export CXX=g++-16 instead.
-cmake --preset debug
-cmake --build --preset debug --parallel
-```
-
-Check the compiler identification in the configure output. On macOS, plain `g++` can select
-Apple Clang. To switch compilers in an existing build, run `CXX=g++-16 cmake --fresh --preset debug`.
-
-| Preset | Purpose |
-| --- | --- |
-| `debug` | Local development |
-| `release` | Optimized builds and performance measurements |
-| `profile` | Optimized builds with debug information and frame pointers |
-| `asan` | Address and undefined behavior checks |
-| `tsan` | Data race checks in a separate build |
-
-Use the same preset for configuration, build and test. Each has its own directory under
-`build/`. Sanitizers require compiler and platform runtime support. CI uses Clang on Linux for them.
-Once tests exist, run `ctest --preset debug`. An empty test suite deliberately returns an error.
-
-## Repository layout
-
-| Path | Owns |
-| --- | --- |
-| `include/backtest/` | Public C++ headers |
-| `src/` | Implementation and private headers |
-| `tests/` | Correctness tests registered with CTest |
-| `benchmarks/` | Reproducible performance workloads |
-| `cmake/` | Build options and external package declarations |
-| `docs/` | System requirements, roadmap and benchmark protocol |
-| `.github/` | CI and contribution templates |
-
-Reusable primitives belong in independent repositories. This project consumes their versioned
-CMake packages as they become necessary. There are no external primitives configured today.
