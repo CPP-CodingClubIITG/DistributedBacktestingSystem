@@ -1,0 +1,21 @@
+# Local builds and developer configuration
+/build/
+/cmake-build-*/
+/CMakeUserPresets.json
+/compile_commands.json
+/.cache/
+/.idea/
+/.vscode/
+.DS_Store
+.env
+.env.*
+
+# Local datasets, benchmark runs and profiling artifacts
+/data/
+/results/
+*.profraw
+*.profdata
+*.gcda
+*.gcno
+perf.data*
+*.dSYM/
