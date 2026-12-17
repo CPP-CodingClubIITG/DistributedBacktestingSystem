@@ -4,6 +4,21 @@ Start with an issue that defines one observable outcome and an acceptance check.
 Keep the PR small enough for a reviewer to reproduce the result. Explain any public
 API change and its effect on existing callers.
 
+## From issue to review
+
+1. Choose a [starter issue](course/docs/PROJECT_GUIDE.md#starter-issues) or define a
+   small example. Name the course or system milestone, the inputs, the expected
+   output and any resource limits. State what falls outside the change.
+2. Branch from `main` for code or `project-docs` for documentation. Target the
+   same branch in the PR. Use the [development guide](docs/DEVELOPMENT.md) for
+   the checkout layout, build flags and local checks.
+3. Link the issue. Record commands, observed output, checks you could not run and
+   the assumption most likely to break. Ask a reviewer to reproduce the result.
+   For agent-assisted work, explain what you checked independently.
+4. For a performance change, include the baseline and candidate commits, fixed
+   inputs, machine limits, raw trials and regressions. Mark performance as
+   inapplicable for a change with no performance claim.
+
 ## Adding a target
 
 - Add the directory’s CMakeLists.txt and its root `add_subdirectory` together with its first target.
