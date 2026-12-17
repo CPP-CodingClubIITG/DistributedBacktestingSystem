@@ -11,7 +11,7 @@ API change and its effect on existing callers.
 - Call `backtest_target_defaults(target_name)` on each first-party compiled target, including
   executables. Keep private compile flags and dependencies local to their target.
 - Register correctness checks with CTest. The first C++ PR must include a runnable test.
-  CI checks formatting with clang-format 18 and treats compiler warnings as errors.
+  Check formatting with clang-format 18 and configure with `-DBACKTEST_WARNINGS_AS_ERRORS=ON`.
 - State ownership, lifetime and thread-safety requirements for public interfaces. Keep
   implementation details in `src/`.
 
@@ -23,15 +23,14 @@ revision, license and reproducible installation instructions in the PR and repos
 
 Install the package into a separate prefix. Set `CMAKE_PREFIX_PATH` to that prefix when configuring.
 Declare the exact version with `find_package` in `cmake/Dependencies.cmake` and link the package’s
-exported target in the consuming CMakeLists.txt. Update CI to provision the same verified release.
+exported target in the consuming CMakeLists.txt. If CI is enabled, provision the same verified release there.
 Keep configuration offline. Avoid vendored copies, Git submodules and assumptions about sibling paths.
 
 ## Reviewing a performance claim
 
 Check output equivalence first. Compare release builds on the same machine with fixed inputs,
 resource limits and cache conditions. Follow the [benchmark protocol](docs/BENCHMARKS.md).
-Report raw trials, variation, regressions and the command to reproduce the result. Shared CI
-runners check correctness. Use a controlled host for performance numbers.
+Report raw trials, variation, regressions and the command to reproduce the result. Use a controlled host for performance numbers.
 
 Keep local data in `data/` and measurements in `results/`. Both directories are ignored.
 Only publish fixtures and evidence you have permission to share.

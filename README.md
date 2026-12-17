@@ -1,6 +1,6 @@
 # Distributed Backtesting System
 
-This branch holds the design and teaching materials. For CMake presets and CI,
+This branch holds the design and teaching materials. For CMake presets,
 switch to `main` with `git switch main`. Keep documentation changes on `project-docs`.
 
 ## System design
@@ -12,6 +12,9 @@ shows how to investigate a difference between simulations.
 
 The [contribution guide](CONTRIBUTING.md) and [coding agent instructions](AGENTS.md)
 apply when working on the implementation on `main`.
+
+The [workflow](drafts/github/workflows/ci.yml) and [Dependabot configuration](drafts/github/dependabot.yml)
+are inactive drafts for a future pull request once the project has C++ code.
 
 ## Course materials
 

@@ -1,0 +1,50 @@
+name: C++ checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { compiler: g++, preset: debug }
+          - { compiler: g++, preset: release }
+          - { compiler: g++, preset: profile }
+          - { compiler: clang++, preset: asan }
+          - { compiler: clang++, preset: tsan }
+    env:
+      CXX: ${{ matrix.compiler }}
+      PRESET: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check formatting
+        if: matrix.preset == 'debug'
+        run: |
+          git ls-files -z -- '*.cpp' '*.cc' '*.hpp' '*.h' '*.cxx' '*.hxx' |
+            xargs -0 -r clang-format-18 --dry-run --Werror --
+      - name: Configure
+        run: cmake --preset "$PRESET" -DBACKTEST_WARNINGS_AS_ERRORS=ON
+      - name: Build
+        run: cmake --build --preset "$PRESET" --parallel 2
+      - name: Test
+        run: |
+          if [[ -n $(git ls-files -- '*.cpp' '*.cc' '*.hpp' '*.h' '*.cxx' '*.hxx') ]]; then
+            ctest --preset "$PRESET"
+          else
+            echo "Scaffold only. No C++ sources or tests yet."
+          fi
